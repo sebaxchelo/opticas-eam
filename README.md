@@ -23,8 +23,8 @@ Plataforma web fullstack desarrollada para **Ópticas EAM** (sucursales en Puent
 
 1. Clonar el repositorio:
    ```bash
-   git clone <URL_DEL_REPOSITORIO>
-   cd "Opticas EAM"
+   git clone https://github.com/sebaxchelo/opticas-eam.git
+   cd opticas-eam
    ```
 
 2. Instalar las dependencias del backend:
