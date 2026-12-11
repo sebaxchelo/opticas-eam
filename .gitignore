@@ -1,0 +1,18 @@
+# Dependencias Node.js
+node_modules/
+backend/node_modules/
+
+# Variables de entorno y credenciales privadas (NUNCA subir a GitHub)
+.env
+.env.*
+backend/.env
+backend/.env.*
+!.env.example
+!backend/.env.example
+
+# Archivos temporales y de sistema
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini

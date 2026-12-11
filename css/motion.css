@@ -1,0 +1,309 @@
+/* ==========================================================================
+   ÓPTICAS EAM | Apple Tactile Button Micro-Interactions (Spring, Pop & Bubble)
+   Scoped strictly to buttons and action controls (60fps GPU-only)
+   ========================================================================== */
+
+:root {
+  --apple-spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --apple-spring-pop: cubic-bezier(0.28, 1.65, 0.48, 1);
+  --apple-bubble-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --apple-origin-ease: cubic-bezier(0.24, 1.12, 0.36, 1);
+}
+
+/* Keyframes (Strictly GPU-composited: transform, opacity) */
+@keyframes appleSpringRebound {
+  0% {
+    transform: scale(0.94);
+  }
+  58% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes applePop {
+  0% {
+    transform: scale(0.92);
+  }
+  48% {
+    transform: scale(1.15);
+  }
+  78% {
+    transform: scale(0.97);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Tight, localized circular bubble burst around the pressed button */
+@keyframes appleBubbleBurst {
+  0% {
+    opacity: 0.56;
+    transform: translate(-50%, -50%) scale(0.55);
+  }
+  55% {
+    opacity: 0.25;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.48);
+  }
+}
+
+@keyframes appleOriginSheetIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes appleOriginSheetOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+/* iPhone Dynamic Island Swell & Liquid Bubble Activation Keyframes */
+@keyframes iosDynamicIslandSwell {
+  0% {
+    transform: scale3d(1, 1, 1);
+  }
+  36% {
+    transform: scale3d(1.032, 0.952, 1);
+  }
+  72% {
+    transform: scale3d(0.993, 1.018, 1);
+  }
+  100% {
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+@keyframes iosIslandBubblePop {
+  0% {
+    transform: scale3d(0.86, 1.1, 1);
+  }
+  42% {
+    transform: scale3d(1.1, 0.92, 1);
+  }
+  75% {
+    transform: scale3d(0.97, 1.03, 1);
+  }
+  100% {
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+@keyframes iosIslandBubbleHalo {
+  0% {
+    opacity: 0.78;
+    transform: scale3d(0.9, 0.88, 1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale3d(1.24, 1.46, 1);
+  }
+}
+
+@keyframes iosHeaderDetach {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  52% {
+    transform: translate3d(0, 14px, 0) scale(0.986);
+  }
+  82% {
+    transform: translate3d(0, 9px, 0) scale(0.998);
+  }
+  100% {
+    transform: translate3d(0, 10px, 0) scale(0.996);
+  }
+}
+
+/* Reusable Utility Classes */
+.apple-spring {
+  transition: transform 260ms var(--apple-spring-bounce);
+  will-change: transform;
+}
+
+.apple-spring:hover:not(:disabled) {
+  transform: scale(1.03);
+}
+
+.apple-spring:active:not(:disabled) {
+  transform: scale(0.94);
+  transition-duration: 100ms;
+}
+
+.apple-pop-active {
+  animation: applePop 290ms var(--apple-spring-pop) both !important;
+}
+
+.apple-spring-rebound {
+  animation: appleSpringRebound 270ms var(--apple-spring-bounce) both !important;
+}
+
+/* Subtle localized bubble ring on button click only */
+.apple-bubble-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.44) 0%,
+    rgba(139, 94, 60, 0.2) 55%,
+    rgba(139, 94, 60, 0) 74%
+  );
+  border: 1px solid rgba(139, 94, 60, 0.3);
+  will-change: transform, opacity;
+  animation: appleBubbleBurst 340ms var(--apple-bubble-ease) forwards;
+}
+
+.apple-bubble-ring.is-light {
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 255, 255, 0.16) 55%,
+    rgba(255, 255, 255, 0) 75%
+  );
+  border-color: rgba(255, 255, 255, 0.48);
+}
+
+.apple-bubble-ring.is-olive {
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(56, 75, 64, 0.22) 56%,
+    rgba(56, 75, 64, 0) 74%
+  );
+  border-color: rgba(56, 75, 64, 0.34);
+}
+
+/* Scoped ONLY to Buttons & Action Controls (NOT cards or page sections) */
+.btn,
+.cat-tab,
+.color-chip,
+.filter-pill,
+.slot-btn,
+.slot-toggle,
+.day-btn,
+.user-pill,
+.admin-nav-btn {
+  transition: transform 260ms var(--apple-spring-bounce), background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 220ms ease;
+  will-change: transform;
+}
+
+.btn:hover:not(:disabled),
+.cat-tab:hover:not(:disabled),
+.color-chip:hover:not(:disabled),
+.filter-pill:hover:not(:disabled),
+.slot-btn:hover:not(:disabled),
+.slot-toggle:hover:not(:disabled),
+.day-btn:hover:not(:disabled),
+.user-pill:hover {
+  transform: scale(1.03);
+}
+
+.icon-btn:hover,
+.dock-btn:hover {
+  transform: scale(1.07);
+}
+
+.btn:active:not(:disabled),
+.icon-btn:active:not(:disabled),
+.dock-btn:active:not(:disabled),
+.cat-tab:active:not(:disabled),
+.color-chip:active:not(:disabled),
+.filter-pill:active:not(:disabled),
+.slot-btn:active:not(:disabled),
+.slot-toggle:active:not(:disabled),
+.day-btn:active:not(:disabled),
+.user-pill:active,
+.admin-nav-btn:active {
+  transform: scale(0.94) !important;
+  transition-duration: 100ms;
+}
+
+.swatch-dot {
+  transition: transform 260ms var(--apple-spring-pop), box-shadow 180ms ease;
+  will-change: transform;
+}
+
+.swatch-dot:hover {
+  transform: scale(1.2);
+}
+
+.swatch-dot:active {
+  transform: scale(0.88) !important;
+}
+
+/* Clean, calm card & modal behavior (no bounce/bubble on cards or page body) */
+.product-card:active,
+.category-card:active,
+.blog-card:active,
+.option-card:active,
+.branch-item:active {
+  transform: none;
+}
+
+.modal-panel {
+  transform-origin: var(--modal-origin-x, 50%) var(--modal-origin-y, 50%);
+  animation: appleOriginSheetIn 280ms var(--apple-origin-ease) both;
+}
+
+.modal-backdrop.is-closing .modal-panel {
+  animation: appleOriginSheetOut 200ms var(--apple-bubble-ease) both;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .apple-bubble-ring {
+    display: none !important;
+  }
+  .apple-pop-active,
+  .apple-spring-rebound,
+  .main-nav.is-island-pulsing,
+  .nav-island-bubble.is-popping .nav-island-bubble-core,
+  .nav-island-bubble.is-popping .nav-island-bubble-core::after,
+  .site-header.just-detached .header-bar-shell,
+  .social-hub.is-popping .social-bubble-tray::after {
+    animation: none !important;
+  }
+  .btn:hover,
+  .btn:active,
+  .icon-btn:hover,
+  .icon-btn:active,
+  .dock-btn:hover,
+  .dock-btn:active,
+  .cat-tab:hover,
+  .cat-tab:active,
+  .color-chip:hover,
+  .color-chip:active,
+  .filter-pill:hover,
+  .filter-pill:active,
+  .slot-btn:hover,
+  .slot-btn:active,
+  .slot-toggle:hover,
+  .slot-toggle:active,
+  .day-btn:hover,
+  .day-btn:active {
+    transform: none !important;
+  }
+}

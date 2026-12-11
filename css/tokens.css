@@ -1,0 +1,100 @@
+/* ==========================================================================
+   ÓPTICAS EAM | Design Tokens (European Editorial Optical Atelier)
+   Inspired by PJ.LOBSTER, Kaleos, Mó & Scandinavian/Spanish optical studios
+   ========================================================================== */
+
+:root {
+  /* Palette: Warm Alabaster, Travertine & Obsidian */
+  --bg-canvas: #FAF8F4;
+  --bg-surface: #FFFFFF;
+  --bg-linen: #F2EDE6;
+  --bg-linen-deep: #E8E0D5;
+  --bg-dark: #161513;
+  --bg-dark-elevated: #22201D;
+
+  /* Ink */
+  --ink-primary: #171614;
+  --ink-secondary: #5B564F;
+  --ink-muted: #867F76;
+  --ink-inverse: #FAF8F4;
+  --ink-inverse-muted: #BEB7AC;
+
+  /* Brand & Semantic Accents */
+  --accent-havana: #8B5E3C;
+  --accent-havana-hover: #6E482C;
+  --accent-havana-soft: #F5ECE4;
+
+  --accent-olive: #384B40;
+  --accent-olive-hover: #2A3A31;
+  --accent-olive-soft: #E9EFEA;
+
+  --accent-whatsapp: #1E7A4B;
+  --accent-whatsapp-hover: #17613B;
+  --accent-whatsapp-soft: #E7F5ED;
+
+  --accent-gold: #B08D57;
+  --danger: #B43D32;
+  --danger-soft: #FCECEB;
+  --warning: #9B6B16;
+  --warning-soft: #FBF4E4;
+  --success: #236B44;
+  --success-soft: #E7F4EC;
+
+  /* Borders */
+  --border-hairline: #E5DED4;
+  --border-strong: #CFC5B7;
+  --border-dark: rgba(250, 248, 244, 0.14);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.35rem;
+  --text-2xl: clamp(1.65rem, 2.4vw, 2.25rem);
+  --text-3xl: clamp(2.15rem, 3.6vw, 3.25rem);
+  --text-hero: clamp(2.6rem, 5.2vw, 4.6rem);
+
+  /* Radius: Refined architectural crispness */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Shadows: Ultra-soft museum gallery depth */
+  --shadow-xs: 0 1px 2px rgba(23, 22, 20, 0.04);
+  --shadow-sm: 0 4px 16px rgba(23, 22, 20, 0.05);
+  --shadow-md: 0 14px 36px rgba(23, 22, 20, 0.08);
+  --shadow-lg: 0 24px 64px rgba(23, 22, 20, 0.14);
+
+  /* Layout */
+  --container-max: 1320px;
+  --header-height: 74px;
+
+  /* Apple iOS 26 Liquid Glass Surfaces */
+  --glass-bg: rgba(250, 248, 244, 0.74);
+  --glass-bg-strong: rgba(255, 255, 255, 0.82);
+  --glass-bg-dark: rgba(22, 21, 19, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.58);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.72), inset 0 -1px 0 rgba(23, 22, 20, 0.05);
+  --glass-blur: saturate(185%) blur(22px);
+
+  /* Apple iOS 26 Spring & Fluid Motion Curves */
+  --ease-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --ease-spring-snappy: cubic-bezier(0.2, 1.26, 0.32, 1);
+  --ease-apple-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-apple-fluid: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out: var(--ease-apple-sheet);
+
+  --t-press: 140ms var(--ease-spring-snappy);
+  --t-fast: 240ms var(--ease-spring-snappy);
+  --t-med: 420ms var(--ease-spring);
+  --t-sheet: 480ms var(--ease-apple-sheet);
+  --t-slow: 680ms var(--ease-apple-sheet);
+}

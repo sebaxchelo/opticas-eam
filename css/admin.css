@@ -1,0 +1,338 @@
+/* ==========================================================================
+   ÓPTICAS EAM | Admin & Branch CMS Panel Styles
+   ========================================================================== */
+
+:root {
+  --admin-sidebar-width: 244px;
+}
+
+.admin-layout {
+  display: grid;
+  grid-template-columns: var(--admin-sidebar-width) minmax(0, 1fr);
+  min-height: calc(100vh - var(--header-height));
+  background: var(--bg-canvas);
+}
+
+.admin-sidebar {
+  background: var(--bg-dark);
+  color: var(--ink-inverse);
+  padding: 1.85rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Full-height black admin sidebar reaching top=0 + shifted aesthetic header on desktop */
+@media (min-width: 961px) {
+  body.admin-view-active .site-header {
+    margin-left: var(--admin-sidebar-width);
+    width: calc(100% - var(--admin-sidebar-width));
+  }
+
+  body.admin-view-active .site-header .header-inner {
+    max-width: none;
+    margin: 0;
+    padding: 0 clamp(2rem, 3.6vw, 3.25rem);
+  }
+
+  body.admin-view-active .admin-layout {
+    display: block;
+    margin-left: var(--admin-sidebar-width);
+    min-height: calc(100vh - var(--header-height));
+  }
+
+  body.admin-view-active .admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--admin-sidebar-width);
+    z-index: 105;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    border-right: 1px solid rgba(250, 248, 244, 0.08);
+  }
+
+  body.admin-view-active .admin-content {
+    padding: clamp(1.75rem, 3vw, 2.5rem) clamp(2rem, 3.6vw, 3.25rem);
+  }
+}
+
+@media (min-width: 961px) and (max-width: 1360px) {
+  body.admin-view-active .main-nav {
+    display: none;
+  }
+
+  body.admin-view-active .mobile-menu-btn {
+    display: inline-flex;
+  }
+}
+
+.admin-identity {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.admin-identity .badge {
+  margin-bottom: 0.65rem;
+}
+
+.admin-identity h3 {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  color: #FFFFFF;
+}
+
+.admin-identity p {
+  font-size: 0.78rem;
+  color: var(--ink-inverse-muted);
+  margin-top: 0.2rem;
+  word-break: break-all;
+}
+
+.admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.admin-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.74rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-inverse-muted);
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-align: left;
+  transition: all var(--t-fast);
+}
+
+.admin-nav-btn:hover {
+  background: rgba(250, 248, 244, 0.08);
+  color: #FFFFFF;
+  transform: translateX(3px);
+}
+
+.admin-nav-btn:active {
+  transform: scale(0.97);
+  transition: transform var(--t-press);
+}
+
+.admin-nav-btn.active {
+  background: var(--accent-havana);
+  color: #FFFFFF;
+}
+
+.admin-nav-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.admin-content {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  overflow-x: auto;
+}
+
+.admin-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.85rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.admin-header-bar h1 {
+  font-family: var(--font-serif);
+  font-size: 2.15rem;
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.kpi-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.35rem;
+  transition: transform var(--t-med), box-shadow var(--t-med);
+}
+
+.kpi-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
+}
+
+.kpi-label {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--ink-muted);
+}
+
+.kpi-value {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 600;
+  margin: 0.25rem 0;
+  color: var(--ink-primary);
+}
+
+.kpi-sub {
+  font-size: 0.78rem;
+  color: var(--accent-olive);
+}
+
+/* Data Tables & Panels */
+.admin-panel-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1.45rem;
+  margin-bottom: 1.5rem;
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 0.72rem 0.55rem;
+  border-bottom: 1px solid var(--border-hairline);
+  vertical-align: middle;
+}
+
+.data-table th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--ink-muted);
+  font-weight: 600;
+  background: var(--bg-canvas);
+}
+
+.table-thumb {
+  width: 52px;
+  height: 40px;
+  border-radius: var(--radius-xs);
+  object-fit: cover;
+  background: var(--bg-linen);
+}
+
+.table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* Weekly Schedule Editor Matrix */
+.schedule-matrix {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.schedule-day-col {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+}
+
+.schedule-day-col h4 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  margin-bottom: 0.2rem;
+}
+
+.schedule-day-date {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.schedule-slots-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.slot-toggle {
+  padding: 0.36rem 0.56rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  transition: transform var(--t-fast), background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+
+.slot-toggle:active:not(:disabled) {
+  transform: scale(0.92);
+  transition: transform var(--t-press);
+}
+
+.slot-toggle.enabled {
+  background: var(--accent-olive);
+  color: #FFFFFF;
+  border-color: var(--accent-olive);
+}
+
+.slot-toggle.booked {
+  background: var(--accent-havana);
+  color: #FFFFFF;
+  border-color: var(--accent-havana);
+}
+
+@media (max-width: 960px) {
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+  .admin-sidebar {
+    padding: 1.25rem;
+  }
+  .admin-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .admin-nav-btn {
+    width: auto;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
